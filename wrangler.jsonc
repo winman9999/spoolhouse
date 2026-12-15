@@ -4,7 +4,7 @@
   "compatibility_date": "2026-05-15",
   "assets": {"directory":"./public"},
   "rules":[{"type":"Text","globs":["**/*.html"],"fallthrough":true}],
-  "d1_databases":[{"binding":"DB","database_name":"spoolhouse-db","migrations_dir":"drizzle"}],
+  "d1_databases":[{"binding":"DB","database_name":"spoolhouse-db","database_id":"cec5b0a9-f6dc-4cab-a858-b235c1674d34","migrations_dir":"drizzle"}],
   "r2_buckets":[{"binding":"BUCKET","bucket_name":"spoolhouse-media"}],
   "ratelimits":[
     {"name":"WRITES","namespace_id":"7310","simple":{"limit":30,"period":60}},
