@@ -5,7 +5,7 @@
  "type":"module",
  "engines":{"node":">=22.13.0"},
  "scripts":{
-   "build":"node portable/audio.mjs",
+   "build":"node portable/check-storage.mjs && node portable/audio.mjs",
    "localdb":"wrangler d1 migrations apply DB --local",
    "dev":"wrangler dev",
    "test":"node tests/rooms.mjs && node tests/cd-processor.test.cjs && node tests/vinyl-processor.test.cjs",
