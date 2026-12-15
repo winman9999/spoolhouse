@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head><base href="/"><link rel="stylesheet" href="/room.css"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#181917"><meta name="description" content="Discover the artist, play their recordings on a cassette deck or scratching turntable, and find upcoming shows and releases."><title>Spoolhouse — Artist Listening Room</title><link rel="icon" href="icon.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="massacre.css"><link rel="stylesheet" href="turntable.css"><link rel="stylesheet" href="artist.css"><link rel="stylesheet" href="cd-player.css"></head>
+<body data-skin="massacre">
+<header><div class="bar"><div class="brand"><span class="brandmark" aria-hidden="true">◉◉</span>Spoolhouse<span class="period">.</span></div><span class="header-sub">Portable cassette player</span><a class="studio-link" href="/studio">Artist studio</a><button class="sound" id="sound" aria-pressed="false"><span data-icon="sound"></span><span id="sound-label">Sound on</span></button></div></header>
+<main>
+<section class="player"><div class="sec-head"><h1>Tape deck</h1><span class="micro stereo"><i></i> Stereo</span></div>
+<div class="machine" id="machine">
+<div class="face">
+<span class="screw top-left"></span><span class="screw top-right"></span>
+<div class="model"><div><b>It’s a Massacre!</b><small></small></div><div class="grill" aria-hidden="true"></div></div>
+<div class="bay" id="bay"><span class="bay-mark">▲ &nbsp; INSERT</span><canvas id="deck-tape" width="640" height="392" role="img" aria-label="Loaded cassette"></canvas><div class="glass"></div></div>
+<div class="face-foot"><b>SPOOLHOUSE</b><span>STEREO CASSETTE PLAYER</span></div>
+</div>
+<div class="base"><div class="screen"><div class="screen-meta"><span id="status" role="status">● READY</span><span id="clock">00:00 / 02:06</span></div><div class="seek"><canvas id="wave"></canvas><input id="seek" type="range" min="0" max="126" step=".1" value="0" aria-label="Tape position"></div></div>
+<div class="keys">
+<button id="rew" title="Rewind 5 seconds, or hold to wind"><span data-icon="rew"></span><small>REW</small></button>
+<button id="play" title="Play cassette"><span data-icon="play"></span><small>PLAY</small></button>
+<button id="pause" title="Pause cassette"><span data-icon="pause"></span><small>PAUSE</small></button>
+<button id="ff" title="Fast-forward 5 seconds, or hold to wind"><span data-icon="ff"></span><small>F.FWD</small></button>
+<button id="eject" title="Eject cassette"><span data-icon="eject"></span><small>EJECT</small></button>
+</div></div></div>
+<section class="skin-section" aria-labelledby="skin-heading"><div class="studio-heading"><h2 id="skin-heading">Deck skins</h2><span id="skin-caption" class="micro">It’s a Massacre!</span></div><div id="skins" role="group" aria-label="Choose deck skin"></div></section>
+<div class="effects"><div class="effects-title"><span data-icon="sliders"></span><h2>Tape controls</h2><button id="reset" title="Reset all tape controls"><span data-icon="reset"></span>Reset</button></div>
+<div class="sliders">
+<label>Speed <output id="speed-v">1.00×</output><input id="speed" aria-label="Speed" type="range" min="0.5" max="1.5" step=".01" value="1"></label>
+<label>Saturation <output id="saturation-v">0%</output><input id="saturation" aria-label="Saturation" type="range" min="0" max="100" value="0"></label>
+<label>Warble <output id="warble-v">0%</output><input id="warble" aria-label="Warble" type="range" min="0" max="100" value="0"></label>
+</div></div>
+</section>
+<section class="library"><div class="sec-head"><h2>Tape library</h2><button id="add-tape" class="action-button"><span aria-hidden="true">＋</span> Add tape</button></div><div class="tabs" role="group" aria-label="Tape collection"><button id="featured-tab" aria-pressed="true">Featured <span id="featured-count"></span></button><button id="personal-tab" aria-pressed="false">My tapes <span id="personal-count">0</span></button></div><div id="shelf"></div><div id="personal-shelf" hidden></div><div id="empty-library" hidden><img src="icon.svg" alt=""><h3>Your tape shelf is empty</h3><p>Add an audio file and give it a label.</p><button class="secondary" id="empty-add">Add your first tape</button></div><p id="library-message" role="status"></p></section>
+</main>
+<dialog id="tape-editor" aria-labelledby="editor-heading">
+<form id="tape-form">
+<div class="dialog-heading"><h2 id="editor-heading">Make a tape</h2><button id="close-editor" type="button" aria-label="Close">×</button></div>
+<div class="edit-preview"><canvas id="label-preview" width="360" height="221" aria-label="Cassette label preview"></canvas></div>
+<label class="file-pick" id="drop-zone"><input id="audio-file" type="file" accept="audio/*,.mp3,.wav,.m4a,.aac,.ogg,.flac,.aiff,.opus,.webm"><strong id="file-name">Choose an audio file</strong><small>Tap to browse or drop a file here</small></label>
+<div class="field"><label for="tape-title">Tape label</label><input id="tape-title" maxlength="72" required placeholder="Name your tape" autocomplete="off"></div>
+<div class="field"><label for="tape-artist">Artist <small>optional</small></label><input id="tape-artist" maxlength="60" placeholder="Artist or band" autocomplete="off"></div>
+<fieldset class="color-field"><legend>Label color</legend><div id="label-colors"></div></fieldset>
+<p class="storage-note">Personal tapes are saved in this browser on this device.</p>
+<p id="form-error" role="alert"></p><div class="form-actions"><button type="button" class="secondary" id="remove-tape" hidden>Remove tape</button><button type="submit" class="action-button" id="save-tape">Save tape</button></div>
+</form></dialog><audio id="audio" preload="metadata" playsinline></audio>
+<script src="tracks.js"></script><script src="cassette.js"></script><script src="app.js"></script><script src="/inspect.js"></script><script src="studio.js"></script><script src="turntable.js"></script><script src="cd-player.js"></script><script src="artist.js"></script></body></html>

@@ -1,0 +1,62 @@
+#skins{grid-template-columns:repeat(6,minmax(0,1fr))}
+.skin-art.massacre{background:#151315 url(surfaces/massacre/wordmark.png) center/auto 86% no-repeat}.skin-art.massacre b{display:none}
+
+body[data-skin=massacre]{
+  --accent:#f17876;--hair:#483b3c;--ink:#f1ebe0;--muted:#b5a8a4;
+  background-color:#121011;background-image:radial-gradient(#f1e4de10 .6px,transparent .9px);background-size:4px 4px;
+}
+[data-skin=massacre] header{background:#100f10;border-bottom:1px solid #543638}
+[data-skin=massacre] .brandmark{background-color:#ca5c5d;background-blend-mode:luminosity;border-radius:8px}
+[data-skin=massacre] .sec-head h1,[data-skin=massacre] .sec-head h2{
+  font-family:Georgia,"Times New Roman",serif;font-weight:700;font-style:italic;letter-spacing:-1.8px
+}
+[data-skin=massacre] .machine{
+  border:1px solid #716463;border-radius:13px;background:linear-gradient(135deg,#756966,#292527 12%,#3f3636 77%,#161516)
+}
+body[data-skin=massacre] .face{
+  padding:16px clamp(16px,2vw,28px) 10px;isolation:isolate;overflow:hidden;border-radius:8px 8px 2px 2px;
+  background-color:#171415;background-image:linear-gradient(115deg,#1714178a,#131112a8),url(surfaces/massacre/skulls.webp);
+  background-size:cover;background-position:center 56%;color:#e9e2d4;border:1px solid #635859;
+  box-shadow:inset 1px 1px 1px #bfb09f49,inset 0 -3px 8px #080708a0
+}
+[data-skin=massacre] .face::after{
+  content:"";position:absolute;pointer-events:none;z-index:-1;right:1.4%;width:28%;top:18%;bottom:8%;
+  background:url(surfaces/massacre/knife-skull.webp) center/contain no-repeat;mix-blend-mode:lighten
+}
+[data-skin=massacre] .model{margin-bottom:9px}
+[data-skin=massacre] .model>div:first-child{align-items:center;gap:14px}
+[data-skin=massacre] .model b{
+  display:block;width:clamp(135px,14vw,184px);height:clamp(56px,5.8vw,75px);
+  font-size:0;background:url(surfaces/massacre/wordmark.png) left center/contain no-repeat;filter:drop-shadow(1px 2px 1px #000)
+}
+.model small:empty{display:none}
+[data-skin=massacre] .grill{height:12px;width:17%;background:repeating-linear-gradient(99deg,#0b090a 0 2px,#95817b 3px,#292325 4px 6px)}
+[data-skin=massacre] .bay{width:72%;height:clamp(168px,16vw,213px);border:5px solid #322b2c;border-radius:6px;background:repeating-linear-gradient(0deg,#191617 0 3px,#242022 4px);box-shadow:0 1px 1px #baa59677,0 -2px 1px #0b0a09,inset 0 0 16px 6px #090809}
+[data-skin=massacre] .face-foot{margin-top:10px;color:#e9e0d4}
+[data-skin=massacre] .face-foot b{font-size:10px;letter-spacing:1.3px;font-style:normal}
+[data-skin=massacre] .base{background:repeating-linear-gradient(0deg,#272425 0 1px,#2b2829 2px 4px);border-color:#493d40;border-radius:2px 2px 9px 9px}
+[data-skin=massacre] .screen{background:#191416}[data-skin=massacre] .screen-meta{color:#f0dfcd}
+[data-skin=massacre] .keys button{background:linear-gradient(#dfd8cb,#c0b8ad 83%,#87807a 84%,#726a68);color:#241d20}
+[data-skin=massacre] .keys #play{background:linear-gradient(#bb454c,#9f303a 83%,#79252e 84%,#5a1c26);color:#fff8e9}
+[data-skin=massacre] .stereo i{background:#ef6366;box-shadow:0 0 8px #ec57594a}
+[data-skin=massacre] .library .sec-head{
+  position:relative;isolation:isolate;overflow:hidden;min-height:120px;align-items:flex-end;margin-bottom:12px;padding:15px 13px;
+  background:#201b1c url(surfaces/massacre/live.webp) center 38%/cover no-repeat;
+  border-top:1px solid #796869;border-bottom:3px solid #9d343b
+}
+[data-skin=massacre] .library .sec-head::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,#0f0b0bee,transparent 80%),linear-gradient(90deg,#16101342,transparent 70%)}
+[data-skin=massacre] .library .sec-head h2{color:#fff5e7;text-shadow:0 1px 4px #0009}
+[data-skin=massacre] .action-button{background:#b33540;color:#fff4e9;border:1px solid #df7c7a}
+[data-skin=massacre] .tape-row{border-radius:3px;background:linear-gradient(110deg,#2a2525,#211e20 70%);border-color:#463b3c}
+body[data-skin=massacre] .tape-row[aria-pressed=true]{background:linear-gradient(115deg,#432829,#261c1d 83%);border-color:#bd6466;box-shadow:inset 3px 0 #c64c53}
+[data-skin=massacre] .row-title{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.3px}
+[data-skin=massacre] .number{color:#c2aea8}
+[data-skin=massacre] .skin-choice{border-radius:3px}
+@media(max-width:735px){
+  #skins{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .skin-choice{font-size:11px}.skin-art{height:30px}
+  body[data-skin=massacre] .face{padding:12px 12px 8px}
+  [data-skin=massacre] .model b{width:133px;height:55px}
+  [data-skin=massacre] .bay{height:clamp(116px,33vw,171px)}
+  [data-skin=massacre] .library .sec-head{min-height:108px}
+}

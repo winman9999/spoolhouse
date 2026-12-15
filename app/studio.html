@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Artist studio · Spoolhouse</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/builder.css"></head>
+<body>
+<header><a href="/" class="logo"><img src="/icon.svg" alt="">Spoolhouse<span>.</span></a><a href="/">Listening room</a></header>
+<main>
+<section id="start">
+<div class="intro">
+<p class="stamp">Artist studio &nbsp; / &nbsp; Beta</p>
+<h1>Your band.<br>Your <em>side A.</em></h1>
+<p>Make a listening room for fans and a press kit for bookers. One profile keeps both in sync.</p>
+<form id="claim" hidden>
+<label>Artist or band name<input id="band" placeholder="Your artist name" maxlength="100" required></label>
+<label>Permanent page address<span class="address">/a/<input id="slug" pattern="[a-z0-9][a-z0-9\-]{1,46}[a-z0-9]" required placeholder="your-band" maxlength="48"></span></label>
+<button>Create private draft</button></form>
+<a id="signin" class="button" href="/signin-with-chatgpt?return_to=%2Fstudio" target="_top" hidden>Sign in with ChatGPT</a>
+<div id="keys" hidden><button id="newkey">Start a new page</button><details><summary>Already have a studio key?</summary><form id="restore"><label>Private studio key<input id="key" type="password" required autocomplete="current-password"></label><button>Open studio</button></form></details></div>
+<p><a href="/a/its-a-massacre">See an artist page</a> &nbsp; · &nbsp; <a href="/a/its-a-massacre/epk">See a press kit</a></p><p id="note">Connecting to the studio…</p>
+</div>
+<div class="sleeve"><div class="ruler">SPOOLHOUSE &nbsp; / &nbsp; STEREO <b>90</b></div><canvas id="sample" width="640" height="392" aria-label="Cassette preview"></canvas><div class="ruler">NORMAL BIAS <span>● ● &nbsp; TYPE I</span></div></div>
+</section>
+<section id="desk" hidden>
+<p class="stamp" id="state"></p><h1 id="heading"></h1>
+<div class="tools" id="published"><a id="live" target="_blank" rel="noopener">Open website</a><a id="epk" target="_blank" rel="noopener">Open press kit</a><button class="sub" id="copy">Copy press link</button><button class="sub" id="hide">Unpublish</button></div>
+<form id="edit">
+<nav id="tabs"></nav>
+<section data-tab="Profile">
+<div class="pair"><label>Artist name<input name="name" required maxlength="100"></label><label>Location<input name="location" placeholder="City, state" maxlength="100"></label>
+<label>Genre<input name="genre" placeholder="Progressive metal" maxlength="140"></label><label>Tagline<input name="tagline" maxlength="180" placeholder="Announce a new single or tour"></label></div>
+<label>Biography<textarea name="bio" rows="6" maxlength="6000" placeholder="Introduce your band to fans and bookers."></textarea></label>
+<div id="portrait"></div>
+</section>
+<section data-tab="Music" hidden><label>Opening deck<select name="skin"><option value="original">Classic cassette</option><option value="vinyl">Turntable</option><option value="cd">CD player</option><option value="millennium">Y2K</option><option value="voltage">Hair metal</option><option value="basement">Grunge</option><option value="playtime">Color pop</option></select></label>
+<p>Feature up to three MP3s, each under 12 MB and 20 minutes. Only upload music you have permission to share. Published files are publicly accessible.</p><div id="songs"></div></section>
+<section data-tab="Press & links" hidden>
+<div class="pair"><label>Public booking email<input type="email" name="booking" maxlength="140"></label><label>Press photos & logos URL<input name="press" type="url" placeholder="https://"></label>
+<label>Live video URL<input name="video" type="url" placeholder="https://"></label><label>Tech rider URL<input name="rider" type="url" placeholder="https://"></label>
+<label>Press quote<textarea name="quote" maxlength="320"></textarea></label><label>Publication or reviewer<input name="credit" maxlength="140"></label></div>
+<h2>Artist links</h2><p>Share your merch store, streaming platforms and socials. Use HTTPS for all external links.</p>
+<div id="links"></div><button type="button" id="addlink" class="sub">+ Add link</button></section>
+<section data-tab="Shows & releases" hidden><label>Time zone<input name="timeZone" required placeholder="America/New_York"></label>
+<div id="events"></div><button type="button" class="sub" id="adddate">+ Add date</button></section>
+<footer><p id="status" role="status"></p><div class="tools"><button value="save" class="sub">Save draft</button><button value="preview" class="sub">Preview</button><button value="publish">Publish page</button></div></footer>
+</form></section>
+<p id="issue" role="alert"></p><button class="sub" id="logout" hidden>Sign out</button>
+</main>
+<dialog id="backup"><h2>Save your studio key</h2><p>This key gives full editing access. Save it in your password manager before continuing. It cannot be recovered.</p><code id="secret"></code><button id="saved">I saved my key</button></dialog>
+<script src="/cassette.js"></script><script src="/inspect.js"></script><script src="/builder.js"></script></body></html>
