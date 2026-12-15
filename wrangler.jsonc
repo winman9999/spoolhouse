@@ -5,7 +5,7 @@
   "assets": {"directory":"./public"},
   "rules":[{"type":"Text","globs":["**/*.html"],"fallthrough":true}],
   "d1_databases":[{"binding":"DB","database_name":"spoolhouse-db","database_id":"cec5b0a9-f6dc-4cab-a858-b235c1674d34","migrations_dir":"drizzle"}],
-  "r2_buckets":[{"binding":"BUCKET","bucket_name":"spoolhouse-media"}],
+  "kv_namespaces":[{"binding":"MEDIA","id":"dded547778e74ad6981287d658b82047"}],
   "ratelimits":[
     {"name":"WRITES","namespace_id":"7310","simple":{"limit":30,"period":60}},
     {"name":"CLAIMS","namespace_id":"7311","simple":{"limit":4,"period":60}}

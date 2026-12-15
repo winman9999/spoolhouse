@@ -2,13 +2,15 @@
 
 Independent artists publish one profile as two experiences. The fan page opens with an interactive cassette deck, record player or CD player. The press kit gives bookers a direct route to recordings, printable bio, shows, photos and contact information.
 
-[Try Artist Studio](https://spoolhouse-tape-deck.humbleoffering69420.chatgpt.site/studio) · [Example site](https://spoolhouse-tape-deck.humbleoffering69420.chatgpt.site/a/its-a-massacre) · [Example EPK](https://spoolhouse-tape-deck.humbleoffering69420.chatgpt.site/a/its-a-massacre/epk)
+[Try Artist Studio](https://spoolhouse.winman9999.workers.dev/studio) · [Example site](https://spoolhouse.winman9999.workers.dev/a/its-a-massacre) · [Example EPK](https://spoolhouse.winman9999.workers.dev/a/its-a-massacre/epk)
 
 ## Cloudflare Workers edition
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/winman9999/spoolhouse)
+Spoolhouse uses Workers Free, the included workers.dev address, D1 for artist records and Workers KV for uploaded media. No R2 subscription, paid plan or custom domain is required. Keep Workers on Free. The account shares [Workers](https://developers.cloudflare.com/workers/platform/pricing/), [D1](https://developers.cloudflare.com/d1/platform/pricing/) and [KV](https://developers.cloudflare.com/kv/platform/pricing/) allowances. At the free limits, affected requests can fail. KV includes 1 GB of storage and 1,000 writes per day across the account. New uploads can take time to propagate.
 
-Use Workers Builds with the repository root, production branch main and Worker name **spoolhouse**. Enable R2 first. Set the build command to `npm run build` and deploy command to `npm run deploy`. The deploy command runs Wrangler and applies D1 migrations. If using the button, check the same build settings. Confirm bindings DB and BUCKET and apply the migration before taking signups. Use a fresh database and bucket. Keep the bucket private. The historical Pages workflow is for an earlier static export and cannot run the backend.
+For the existing Worker, use Workers Builds with the repository root, production branch `main`, Worker name `spoolhouse`, build command `npm run build` and deploy command `npx wrangler deploy`. The production schema is initialized. Review any future D1 migrations and apply them with `npx wrangler d1 migrations apply spoolhouse-db --remote`. The checked-in IDs point to the existing DB and MEDIA bindings. For an independent installation create your own D1 database and KV namespace, replace both IDs, and initialize the database before accepting users.
+
+For a manual dashboard deployment, `node portable/dashboard.mjs` creates `dist/dashboard.js`. Attach the same DB and MEDIA bindings and configure the rate limits in wrangler.jsonc. This fallback serves demo recordings, image textures and the font from the original public player. A full Wrangler build packages those assets locally.
 
 For local development with Node 22.13+ run:
 
@@ -30,7 +32,7 @@ The direct Worker uses a generated 256-bit private studio key. Store it in a pas
 - /studio reserves one slug per owner. Save edits privately or publish both views. File uploads also save the current draft.
 - /preview and /preview?epk require the owner session.
 - /a/{slug} and /a/{slug}/epk use only the last published snapshot. The reserved its-a-massacre example draws from the featured collection.
-- D1 holds artist records. Each update checks the owner's revision. R2 stores up to three featured MP3s (12 MiB each, 20 minutes maximum) plus a JPG or PNG photo (4 MiB). Replacing a file in a draft preserves the live version until republishing. Public recordings can be downloaded.
+- D1 holds artist records. Each update checks the owner's revision. KV stores up to three featured MP3s (12 MiB each, 20 minutes maximum) plus a JPG or PNG photo (4 MiB). Replacing a file in a draft preserves the live version until republishing. Public recordings can be downloaded.
 
 ## Beta scope
 

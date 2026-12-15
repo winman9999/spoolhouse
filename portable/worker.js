@@ -1,4 +1,5 @@
 // Direct Workers deployment. Never trust forwarded identity headers on this origin.
+import {kvMedia} from './media.js';
 import player from '../app/player.html';
 import studio from '../app/studio.html';
 import {router} from '../lib/rooms.mjs';
@@ -32,6 +33,7 @@ export default {
       const {success}=await env.CLAIMS.limit({key:req.headers.get('cf-connecting-ip')||'local'});
       if(!success)return Response.json({error:'Please wait before creating another page.'},{status:429});
     }
-    return (await router(req,env,await identity(req),player,studio,'standalone'))||new Response('Page not found',{status:404});
+    const storage={DB:env.DB,BUCKET:env.BUCKET||(env.MEDIA&&kvMedia(env.MEDIA))};
+    return (await router(req,storage,await identity(req),player,studio,'standalone'))||new Response('Page not found',{status:404});
   }
 };

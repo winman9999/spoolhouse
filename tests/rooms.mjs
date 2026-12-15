@@ -3,7 +3,7 @@ import {Miniflare} from 'miniflare';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const bundle=await build({entryPoints:['portable/worker.js'],write:false,bundle:true,format:'esm',platform:'neutral',loader:{'.html':'text'}});
-const mf=new Miniflare({modules:true,script:bundle.outputFiles[0].text,compatibilityDate:'2026-05-15',d1Databases:['DB'],r2Buckets:['BUCKET']});
+const mf=new Miniflare({modules:true,script:bundle.outputFiles[0].text,compatibilityDate:'2026-05-15',d1Databases:['DB'],...(process.env.TEST_R2?{r2Buckets:['BUCKET']}:{kvNamespaces:['MEDIA']})});
 try{
  const db=await mf.getD1Database('DB');
  for(const stmt of readFileSync('drizzle/0000_furry_spectrum.sql','utf8').split('--> statement-breakpoint'))await db.prepare(stmt.trim()).run();
