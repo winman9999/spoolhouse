@@ -2,6 +2,13 @@ import {build} from 'esbuild';
 import {Miniflare} from 'miniflare';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {kvMedia} from '../portable/media.js';
+// A lost revision race discards one upload. A republish can retire several.
+const deleted=[];
+const cleanup=kvMedia({delete:async key=>deleted.push(key)});
+await cleanup.delete('conflicting-upload');
+await cleanup.delete(['retired-photo','retired-track']);
+assert.deepEqual(deleted,['conflicting-upload','retired-photo','retired-track']);
 const bundle=await build({entryPoints:['portable/worker.js'],write:false,bundle:true,format:'esm',platform:'neutral',loader:{'.html':'text'}});
 const mf=new Miniflare({modules:true,script:bundle.outputFiles[0].text,compatibilityDate:'2026-05-15',d1Databases:['DB'],...(process.env.TEST_R2?{r2Buckets:['BUCKET']}:{kvNamespaces:['MEDIA']})});
 try{

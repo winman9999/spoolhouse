@@ -5,7 +5,8 @@ export function kvMedia(kv) {
       return kv.put(key,bytes,{metadata:httpMetadata});
     },
     async delete(keys) {
-      await Promise.all(keys.map(k=>kv.delete(k)));
+      const list=Array.isArray(keys)?keys:[keys];
+      await Promise.all(list.map(k=>kv.delete(k)));
     },
     async head(key) {
       const {value,metadata}=await kv.getWithMetadata(key,'arrayBuffer');
